@@ -8,6 +8,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "out", "raw")
 LOW = 4.0
+ARMS = ("numpy", "mohu", "ndarray", "pypi-mohu")
 
 
 def syft_view(consumer):
@@ -66,19 +67,24 @@ def guac_by_consumer():
     ev = json.load(open(os.path.join(RAW, "evidence.json")))
     links = {}
     for s in g["has_source_at"]:
-        links[s["package"]["name"]] = s["source"]
-    cards = {s["source"] for s in g["scorecards"]}
+        links[s["package"]["name"]] = s["source"].rstrip("/")   # GUAC keeps deps.dev's trailing slash
+    cards = {s["source"].rstrip("/") for s in g["scorecards"]}
     out = {}
-    for c in ("numpy", "pypi-mohu", "mohu"):
+    def is_root_of(p, c):   # GUAC names an SBOM root after the scanned directory or the crate
+        rid = p["namespace"] + "/" + p["name"]
+        return p["type"] == "guac" and (rid in ("cdx/consumers/" + c, "cdx/consumers/%s/site" % c)
+                                        or p["name"] == "consumer-" + c)
+    for c in ARMS:
         rows = ev[c]["rows"]
-        names = {r["name"].lower() for r in rows}
         repos = {r["repo"] for r in rows if r["repo"]}
-        root_edges = [d for d in g["is_dependency"] if d["from"]["type"] == "guac" and d["to"]["name"] in names]
+        root_edges = [d for d in g["is_dependency"] if is_root_of(d["from"], c)]
+        names = {r["name"].lower() for r in rows}
         out[c] = {
             "rows_with_repo_link": sum(r["name"].lower() in links for r in rows),
             "links_agree_with_shadow": sum(1 for r in rows if r["repo"] and links.get(r["name"].lower(), "").endswith(r["repo"][len("github.com/"):])),
             "repos_with_scorecard": sum(r in cards for r in repos),
             "repos": len(repos),
+            "root_edges": len(root_edges),
             "root_edges_unknown": sum(d["type"] == "UNKNOWN" for d in root_edges),
             "vuln_ids": sorted({i for v in g["vulns"] if v["package"]["name"] in names and v["type"] != "novuln" for i in v["ids"]}),
         }
@@ -88,9 +94,12 @@ def guac_by_consumer():
 def main():
     ev = json.load(open(os.path.join(RAW, "evidence.json")))
     guac = guac_by_consumer()
-    res = [arm(c, ev[c], guac) for c in ("numpy", "mohu", "pypi-mohu")]
-    depth = os.path.join(RAW, "mohu.depth-check.json")
-    json.dump({"arms": res, "mohu_depth_check": json.load(open(depth)) if os.path.exists(depth) else None},
+    res = [arm(c, ev[c], guac) for c in ARMS]
+    checks = {}
+    for c in ("mohu", "ndarray"):
+        p = os.path.join(RAW, c + ".depth-check.json")
+        checks[c] = json.load(open(p)) if os.path.exists(p) else None
+    json.dump({"arms": res, "depth_checks": checks},
               open(os.path.join(HERE, "out", "results.json"), "w"), indent=1, sort_keys=True)
     for r in res:
         print(json.dumps(r, sort_keys=True))

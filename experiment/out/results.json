@@ -12,7 +12,8 @@
     "links_agree_with_shadow": 1,
     "repos": 1,
     "repos_with_scorecard": 1,
-    "root_edges_unknown": 1,
+    "root_edges": 929,
+    "root_edges_unknown": 929,
     "rows_with_repo_link": 1,
     "vuln_ids": []
    },
@@ -53,8 +54,9 @@
    "guac": {
     "links_agree_with_shadow": 27,
     "repos": 20,
-    "repos_with_scorecard": 16,
-    "root_edges_unknown": 33,
+    "repos_with_scorecard": 19,
+    "root_edges": 39,
+    "root_edges_unknown": 37,
     "rows_with_repo_link": 27,
     "vuln_ids": []
    },
@@ -90,6 +92,53 @@
   {
    "by_source": {
     "git": 0,
+    "registry": 6
+   },
+   "consumer": "ndarray",
+   "dep_repos": 6,
+   "direct": 1,
+   "guac": {
+    "links_agree_with_shadow": 6,
+    "repos": 6,
+    "repos_with_scorecard": 6,
+    "root_edges": 12,
+    "root_edges_unknown": 11,
+    "rows_with_repo_link": 6,
+    "vuln_ids": []
+   },
+   "intended_date": "2026-11-16",
+   "intended_from": "public API",
+   "intended_repo": "github.com/rust-ndarray/ndarray",
+   "intended_score": 4.5,
+   "links": {
+    "attested": 0,
+    "git dependency (exact commit)": 0,
+    "none": 0,
+    "registry metadata": 6
+   },
+   "low_repos": [
+    "github.com/bluss/matrixmultiply",
+    "github.com/bluss/rawpointer",
+    "github.com/rust-num/num-complex",
+    "github.com/rust-num/num-integer",
+    "github.com/rust-num/num-traits"
+   ],
+   "max_depth": 2,
+   "native_libs_not_in_metadata": [],
+   "osv_ids": [],
+   "resolved_repo": null,
+   "scorecard_public_api": 6,
+   "scorecard_scored": 6,
+   "scorecard_unknown": 0,
+   "syft_edges": 14,
+   "syft_matches_lock": 6,
+   "syft_packages": 9,
+   "transitive": 5,
+   "unknown_reasons": []
+  },
+  {
+   "by_source": {
+    "git": 0,
     "registry": 2
    },
    "consumer": "pypi-mohu",
@@ -98,8 +147,9 @@
    "guac": {
     "links_agree_with_shadow": 2,
     "repos": 2,
-    "repos_with_scorecard": 1,
-    "root_edges_unknown": 3,
+    "repos_with_scorecard": 2,
+    "root_edges": 103,
+    "root_edges_unknown": 103,
     "rows_with_repo_link": 2,
     "vuln_ids": []
    },
@@ -130,21 +180,41 @@
    "unknown_reasons": []
   }
  ],
- "mohu_depth_check": {
-  "examples": [],
-  "guac_equals_syft": 33,
-  "guac_same_depth": 33,
-  "in_sbom_graph_not_runtime": [
-   "autocfg@1.5.2",
-   "crunchy@0.2.4"
-  ],
-  "max_depth": {
-   "cargo": 5,
-   "guac": 5,
-   "syft": 5
+ "depth_checks": {
+  "mohu": {
+   "examples": [],
+   "guac_equals_syft": 33,
+   "guac_same_depth": 33,
+   "in_sbom_graph_not_runtime": [
+    "autocfg@1.5.2",
+    "crunchy@0.2.4"
+   ],
+   "max_depth": {
+    "cargo": 5,
+    "guac": 5,
+    "syft": 5
+   },
+   "packages": 33,
+   "shallower_in_sbom": 0,
+   "syft_same_depth": 33
   },
-  "packages": 33,
-  "shallower_in_sbom": 0,
-  "syft_same_depth": 33
+  "ndarray": {
+   "examples": [],
+   "guac_equals_syft": 6,
+   "guac_same_depth": 6,
+   "in_sbom_graph_not_runtime": [
+    "autocfg@1.5.2",
+    "portable-atomic-util@0.2.8",
+    "portable-atomic@1.15.0"
+   ],
+   "max_depth": {
+    "cargo": 2,
+    "guac": 2,
+    "syft": 2
+   },
+   "packages": 6,
+   "shallower_in_sbom": 0,
+   "syft_same_depth": 6
+  }
  }
 }

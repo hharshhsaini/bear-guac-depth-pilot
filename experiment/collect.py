@@ -19,7 +19,9 @@ CACHE = os.path.join(RAW, "http")
 SC_DIR = os.path.join(RAW, "scorecard-local")
 UA = {"User-Agent": "bear-research-pilot"}
 INTENDED = {"numpy": "github.com/numpy/numpy", "mohu": "github.com/mohu-org/mohu",
-            "pypi-mohu": "github.com/mohu-org/mohu"}  # the repo the consumer meant to use
+            "pypi-mohu": "github.com/mohu-org/mohu",  # the repo the consumer meant to use
+            "ndarray": "github.com/rust-ndarray/ndarray"}
+RUST = ("mohu", "ndarray")   # Rust consumers; ndarray is the same-ecosystem control for Mohu
 
 
 def get(url):
@@ -69,12 +71,12 @@ def python_packages(consumer):
     return pkgs
 
 
-def rust_packages():
+def rust_packages(consumer):
     """Shortest depth from `cargo tree -e normal` (runtime dependencies only)."""
-    meta = json.load(open(os.path.join(RAW, "mohu.cargo-metadata.json")))
+    meta = json.load(open(os.path.join(RAW, consumer + ".cargo-metadata.json")))
     src = {(p["name"], p["version"]): p.get("source") or "" for p in meta["packages"]}
     best = {}
-    for line in open(os.path.join(RAW, "mohu.cargo-tree.txt")):
+    for line in open(os.path.join(RAW, consumer + ".cargo-tree.txt")):
         m = re.match(r"^(\d+)(\S+) v(\S+)", line.strip())
         if not m:
             continue
@@ -157,8 +159,8 @@ def osv_ids(consumer):
 
 def main():
     out = {}
-    for consumer in ("numpy", "pypi-mohu", "mohu"):
-        pkgs = rust_packages() if consumer == "mohu" else python_packages(consumer)
+    for consumer in ("numpy", "pypi-mohu") + RUST:
+        pkgs = rust_packages(consumer) if consumer in RUST else python_packages(consumer)
         osv = osv_ids(consumer)
         rows = []
         for p in pkgs:

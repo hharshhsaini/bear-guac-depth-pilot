@@ -1,0 +1,18 @@
+{
+ "packages": 6,
+ "syft_same_depth": 6,
+ "guac_same_depth": 6,
+ "guac_equals_syft": 6,
+ "shallower_in_sbom": 0,
+ "max_depth": {
+  "cargo": 2,
+  "syft": 2,
+  "guac": 2
+ },
+ "in_sbom_graph_not_runtime": [
+  "autocfg@1.5.2",
+  "portable-atomic-util@0.2.8",
+  "portable-atomic@1.15.0"
+ ],
+ "examples": []
+}

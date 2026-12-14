@@ -1,0 +1,42 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "Apache-2.0 OR MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/bluss/matrixmultiply/"
+   },
+   {
+    "label": "DOCUMENTATION",
+    "url": "https://docs.rs/matrixmultiply/"
+   }
+  ],
+  "publishedAt": "2026-07-14T18:10:37Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/bluss/matrixmultiply"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "matrixmultiply",
+   "system": "CARGO",
+   "version": "0.3.11"
+  }
+ },
+ "status": 200
+}

@@ -1,0 +1,46 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "Apache-2.0 OR MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/rust-num/num-integer"
+   },
+   {
+    "label": "HOMEPAGE",
+    "url": "https://github.com/rust-num/num-integer"
+   },
+   {
+    "label": "DOCUMENTATION",
+    "url": "https://docs.rs/num-integer"
+   }
+  ],
+  "publishedAt": "2026-08-12T00:11:57Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/rust-num/num-integer"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "num-integer",
+   "system": "CARGO",
+   "version": "0.1.47"
+  }
+ },
+ "status": 200
+}

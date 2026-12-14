@@ -1,0 +1,223 @@
+{
+ "json": {
+  "checks": [
+   {
+    "details": null,
+    "documentation": {
+     "short": "Determines if the project is \"actively maintained\".",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#maintained"
+    },
+    "name": "Maintained",
+    "reason": "9 commit(s) and 0 issue activity found in the last 90 days -- score normalized to 7",
+    "score": 7
+   },
+   {
+    "details": null,
+    "documentation": {
+     "short": "Determines if the project requires human code review before pull requests (aka merge requests) are merged.",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#code-review"
+    },
+    "name": "Code-Review",
+    "reason": "Found 15/30 approved changesets -- score normalized to 5",
+    "score": 5
+   },
+   {
+    "details": [
+     "Warn: no GitHub/GitLab publishing workflow detected."
+    ],
+    "documentation": {
+     "short": "Determines if the project is published as a package that others can easily download, install, easily update, and uninstall.",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#packaging"
+    },
+    "name": "Packaging",
+    "reason": "packaging workflow not detected",
+    "score": -1
+   },
+   {
+    "details": null,
+    "documentation": {
+     "short": "Determines if the project has generated executable (binary) artifacts in the source repository.",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#binary-artifacts"
+    },
+    "name": "Binary-Artifacts",
+    "reason": "no binaries found in the repo",
+    "score": 10
+   },
+   {
+    "details": null,
+    "documentation": {
+     "short": "Determines if the project's GitHub Action workflows avoid dangerous patterns.",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#dangerous-workflow"
+    },
+    "name": "Dangerous-Workflow",
+    "reason": "no dangerous workflow patterns detected",
+    "score": 10
+   },
+   {
+    "details": [
+     "Warn: no topLevel permission defined: .github/workflows/ci.yaml:1",
+     "Warn: no topLevel permission defined: .github/workflows/latest-deps.yaml:1",
+     "Info: no jobLevel write permissions found"
+    ],
+    "documentation": {
+     "short": "Determines if the project's workflows follow the principle of least privilege.",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#token-permissions"
+    },
+    "name": "Token-Permissions",
+    "reason": "detected GitHub workflow tokens with excessive permissions",
+    "score": 0
+   },
+   {
+    "details": [
+     "Warn: GitHub-owned GitHubAction not pinned by hash: .github/workflows/ci.yaml:57: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:58: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: GitHub-owned GitHubAction not pinned by hash: .github/workflows/ci.yaml:98: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:99: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:102: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:103: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:104: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: GitHub-owned GitHubAction not pinned by hash: .github/workflows/ci.yaml:76: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:77: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: GitHub-owned GitHubAction not pinned by hash: .github/workflows/ci.yaml:129: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:130: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:133: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:134: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: GitHub-owned GitHubAction not pinned by hash: .github/workflows/ci.yaml:187: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:188: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: GitHub-owned GitHubAction not pinned by hash: .github/workflows/ci.yaml:41: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:42: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:46: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: GitHub-owned GitHubAction not pinned by hash: .github/workflows/ci.yaml:166: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:167: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:170: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:171: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: GitHub-owned GitHubAction not pinned by hash: .github/workflows/ci.yaml:114: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:115: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:118: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:119: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:120: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: GitHub-owned GitHubAction not pinned by hash: .github/workflows/ci.yaml:150: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:151: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:155: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/ci.yaml:156: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/ci.yaml/master?enable=pin",
+     "Warn: GitHub-owned GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:25: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:27: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:32: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Warn: GitHub-owned GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:43: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:45: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:49: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:51: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:53: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Warn: GitHub-owned GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:66: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:68: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:72: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:74: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:76: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Warn: third-party GitHubAction not pinned by hash: .github/workflows/latest-deps.yaml:83: update your workflow using https://app.stepsecurity.io/secureworkflow/rust-ndarray/ndarray/latest-deps.yaml/master?enable=pin",
+     "Info:   0 out of  12 GitHub-owned GitHubAction dependencies pinned",
+     "Info:   0 out of  33 third-party GitHubAction dependencies pinned"
+    ],
+    "documentation": {
+     "short": "Determines if the project has declared and pinned the dependencies of its build process.",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#pinned-dependencies"
+    },
+    "name": "Pinned-Dependencies",
+    "reason": "dependency not pinned by hash detected -- score normalized to 0",
+    "score": 0
+   },
+   {
+    "details": null,
+    "documentation": {
+     "short": "Determines if the project has an OpenSSF (formerly CII) Best Practices Badge.",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#cii-best-practices"
+    },
+    "name": "CII-Best-Practices",
+    "reason": "no effort to earn an OpenSSF best practices badge detected",
+    "score": 0
+   },
+   {
+    "details": [
+     "Warn: no security policy file detected",
+     "Warn: no security file to analyze",
+     "Warn: no security file to analyze",
+     "Warn: no security file to analyze"
+    ],
+    "documentation": {
+     "short": "Determines if the project has published a security policy.",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#security-policy"
+    },
+    "name": "Security-Policy",
+    "reason": "security policy file not detected",
+    "score": 0
+   },
+   {
+    "details": [
+     "Warn: no fuzzer integrations found"
+    ],
+    "documentation": {
+     "short": "Determines if the project uses fuzzing.",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#fuzzing"
+    },
+    "name": "Fuzzing",
+    "reason": "project is not fuzzed",
+    "score": 0
+   },
+   {
+    "details": null,
+    "documentation": {
+     "short": "Determines if the project cryptographically signs release artifacts.",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#signed-releases"
+    },
+    "name": "Signed-Releases",
+    "reason": "no releases found",
+    "score": -1
+   },
+   {
+    "details": [
+     "Info: project has a license file: LICENSE-APACHE:0",
+     "Info: FSF or OSI recognized license: Apache License 2.0: LICENSE-APACHE:0"
+    ],
+    "documentation": {
+     "short": "Determines if the project has defined a license.",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#license"
+    },
+    "name": "License",
+    "reason": "license file detected",
+    "score": 10
+   },
+   {
+    "details": null,
+    "documentation": {
+     "short": "Determines if the default and release branches are protected with GitHub's branch protection settings.",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#branch-protection"
+    },
+    "name": "Branch-Protection",
+    "reason": "internal error: error during branchesHandler.setup: internal error: some github tokens can't read classic branch protection rules: https://github.com/ossf/scorecard-action/blob/main/docs/authentication/fine-grained-auth-token.md",
+    "score": -1
+   },
+   {
+    "details": [
+     "Warn: 0 commits out of 29 are checked with a SAST tool"
+    ],
+    "documentation": {
+     "short": "Determines if the project uses static code analysis.",
+     "url": "https://github.com/ossf/scorecard/blob/61e84743356275f6ffca23b1b2f2cb945e19eb96/docs/checks.md#sast"
+    },
+    "name": "SAST",
+    "reason": "SAST tool is not run on all commits -- score normalized to 0",
+    "score": 0
+   }
+  ],
+  "date": "2026-11-16",
+  "repo": {
+   "commit": "53df84ade302c5d4d49b91aa6e4a18d252d26cc2",
+   "name": "github.com/rust-ndarray/ndarray"
+  },
+  "score": 4.5,
+  "scorecard": {
+   "commit": "61e84743356275f6ffca23b1b2f2cb945e19eb96",
+   "version": "v5.6.0"
+  }
+ },
+ "status": 200
+}

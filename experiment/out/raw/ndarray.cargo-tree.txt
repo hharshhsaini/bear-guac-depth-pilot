@@ -1,0 +1,10 @@
+0consumer-ndarray v0.1.0 (consumers/ndarray)
+1ndarray v0.17.2
+2matrixmultiply v0.3.11
+3rawpointer v0.2.1
+2num-complex v0.4.6
+3num-traits v0.2.19
+2num-integer v0.1.47
+3num-traits v0.2.19
+2num-traits v0.2.19
+2rawpointer v0.2.1

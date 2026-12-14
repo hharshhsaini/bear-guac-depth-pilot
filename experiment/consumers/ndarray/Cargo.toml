@@ -1,0 +1,11 @@
+[package]
+name = "consumer-ndarray"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# The same-ecosystem control for Mohu: the most used Rust n-dimensional array crate,
+# from crates.io. Default features only, like the Mohu consumer. The committed
+# Cargo.lock is the pin.
+[dependencies]
+ndarray = "=0.17.2"   # latest release before the 2026-12-01 cutoff
