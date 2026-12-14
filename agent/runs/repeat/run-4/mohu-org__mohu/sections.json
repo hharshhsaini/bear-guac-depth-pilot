@@ -1,0 +1,30 @@
+[
+ {
+  "heading": "Overview",
+  "text": "The analysis of the repository at https://github.com/mohu-org/mohu was performed using a series of supply\u2011chain tooling stages. The repository was cloned ({{E1}}) and a CycloneDX SBOM was generated ({{E3}}). Vulnerability scanning was executed ({{E12}}) and source repository linking was attempted ({{E217}}). OpenSSF Scorecard data were retrieved ({{E349}}) and GUAC integration was skipped ({{E351}})."
+ },
+ {
+  "heading": "Supply\u2011Chain Components",
+  "text": "The SBOM reports {{E3.packages}} packages across {{E3.by_type.github}} GitHub\u2011originating components and {{E3.by_type.cargo}} Cargo\u2011originating components, with {{E3.dependency_edges}} dependency edges."
+ },
+ {
+  "heading": "Vulnerabilities",
+  "text": "The scan identified the following vulnerabilities:\n\n- Package {{E9.package}} version {{E9.version}} ({{E9.id}}): {{E9.summary}}\n- Package {{E10.package}} version {{E10.version}} ({{E10.id}}): {{E10.summary}}\n- Package {{E11.package}} version {{E11.version}} ({{E11.id}}): {{E11.summary}}\n\nNo additional notices were reported."
+ },
+ {
+  "heading": "Repository Links",
+  "text": "Linking of packages to their source repositories yielded classification counts as recorded in {{E217}}."
+ },
+ {
+  "heading": "OpenSSF Scorecard Findings",
+  "text": "Scorecard results were partially available. Of the linked repositories, {{E349.scored}} received a score, {{E349.unknown}} were unknown, and {{E349.low}} were classified as low confidence."
+ },
+ {
+  "heading": "GUAC Integration",
+  "text": "Cross\u2011checking against a GUAC graph was not performed because the GUAC service was not running (reason code {{E351.reason}})."
+ },
+ {
+  "heading": "Summary",
+  "text": "The evidence collected provides a view of the supply\u2011chain composition, identified vulnerabilities, repository linkage status, and available security scorecard data for the analyzed repository. No further quantitative judgments are made in this report."
+ }
+]

@@ -76,12 +76,28 @@ like for *my* repository?"
    with an accepted report, turns and tool calls used, gate rejections per run. Compared
    with the fixed-plan baseline, the model has to be at least as complete to be worth it.
 
-## The first model-driven run
+## Model-driven runs
 
-`runs/groq-gpt-oss-120b/mohu-org__mohu/` is `openai/gpt-oss-120b` on Groq's free tier,
-2026-12-15: 11 turns, 138 s, one accepted report. The trace shows the model running the six
-stages in order, asking for two kinds of evidence, then one gate rejection (it cited
-`E9.data.summary`; the record's field is `E9.summary`) and an accepted resubmission.
+Two thin adapters, not one common interface: `run_llm` speaks Anthropic's Messages API and
+`run_chat` speaks the OpenAI-compatible chat API (Groq, Gemini, Ollama). They only translate
+requests and tool calls. The system prompt, tool definitions, tool code, evidence store and
+gate are shared. The Claude adapter hasn't been run against the live API yet.
+
+Five runs of `openai/gpt-oss-120b` on Groq's free tier, Mohu at `7bd6355`, 2026-12-15:
+`runs/groq-gpt-oss-120b/` and `runs/repeat/run-1..4/`.
+`python3 summarise_runs.py runs/groq-gpt-oss-120b runs/repeat/run-*` prints one line each.
+
+| | |
+|---|---|
+| accepted report | 5 of 5 |
+| turns | 10, 11, 11, 11, 14 (limit 20) |
+| gate rejections | 1 each: four cited `E9.data.package` for `E9.package`, one wrote "Three" |
+| evidence (209 packages, 3 vulnerabilities, 36 LOW) | identical in all 5 |
+| report calls LOW scores "low confidence" | 3 of 5 |
+
+A sixth run hit Groq's free limit of 100 requests a day and was stopped. Five runs on one
+repository show the loop works; they don't show it is reliable. The evaluation below needs
+more repositories and more runs.
 
 Getting there found four problems, each now fixed and tested:
 

@@ -1,0 +1,22 @@
+[
+ {
+  "heading": "Overview",
+  "text": "The repository was cloned and a CycloneDX SBOM was generated ({{E3}}). Vulnerability scanning, repository linking, and OpenSSF Scorecard assessment were performed, with GUAC integration skipped because it was not running ({{E351}})."
+ },
+ {
+  "heading": "Supply\u2011Chain Components",
+  "text": "The SBOM lists {{E3.packages}} packages across the project, with a mix of direct Cargo dependencies and Git\u2011based components. Repository linking information is captured in {{E217}}; some packages are linked via registry metadata, others via CI actions, and a few have no linkable source."
+ },
+ {
+  "heading": "Vulnerabilities",
+  "text": "The vulnerability scan identified the following issues ({{E12}}):\n* {{E9.id}} \u2013 {{E9.summary}} (affects {{E9.package}} {{E9.version}})\n* {{E10.id}} \u2013 {{E10.summary}} (affects {{E10.package}} {{E10.version}})\n* {{E11.id}} \u2013 {{E11.summary}} (affects {{E11.package}} {{E11.version}})\nNo additional notices were returned beyond those recorded in the scan evidence."
+ },
+ {
+  "heading": "OpenSSF Scorecard Findings",
+  "text": "Scorecard data was retrieved for many of the linked repositories, but the operation completed partially ({{E349}}). The summary of the results is:\n* Scored repositories: {{E349.scored}}\n* Repositories with unknown state: {{E349.unknown}}\n* Repositories with a low score: {{E349.low}}\nIndividual scorecard records are available (e.g., {{E219}}, {{E220}}, {{E221}}, \u2026 {{E243}}), showing a range of scores and states, including some with no result (state\u202f=\u202fUNKNOWN)."
+ },
+ {
+  "heading": "Limitations and Missing Data",
+  "text": "Repository linking was only partially successful; some packages could not be attested to a source repository (see {{E217}}). Scorecard retrieval was partial, leaving some repositories without a score or with an UNKNOWN state ({{E349}}). GUAC integration was not performed because the GUAC service was not running ({{E351.reason}}). All observations are based on the stored evidence identifiers and their associated fields."
+ }
+]

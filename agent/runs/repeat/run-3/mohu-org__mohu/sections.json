@@ -1,0 +1,30 @@
+[
+ {
+  "heading": "Repository Overview",
+  "text": "The analysis was performed on the repository pinned at the latest commit. The checkout contained a lockfile named Cargo.lock."
+ },
+ {
+  "heading": "Software Bill of Materials (SBOM)",
+  "text": "Syft generated a CycloneDX SBOM describing {{E3.packages}} packages. The package sources were identified as {{E3.by_type.github}} GitHub\u2011originated entries and {{E3.by_type.cargo}} Cargo registry entries, with a total of {{E3.dependency_edges}} dependency relationships."
+ },
+ {
+  "heading": "Vulnerability Findings",
+  "text": "OSV\u2011scanner identified vulnerabilities in the dependency set. Details are as follows:\n\n- Vulnerability {{E9.id}} affects package {{E9.package}} version {{E9.version}}; summary: {{E9.summary}}.\n- Vulnerability {{E10.id}} affects package {{E10.package}} version {{E10.version}}; summary: {{E10.summary}}.\n- Vulnerability {{E11.id}} affects package {{E11.package}} version {{E11.version}}; summary: {{E11.summary}}.\n\nNo additional notices were reported beyond those captured in the scan evidence."
+ },
+ {
+  "heading": "Source Repository Linkage",
+  "text": "Deps.dev was used to associate each SBOM entry with its upstream source. The linkage evidence {{E217}} indicates that most packages were resolved via registry metadata, with a smaller number linked through continuous\u2011integration actions and a few without any known source."
+ },
+ {
+  "heading": "OpenSSF Scorecard Results",
+  "text": "Scorecards were retrieved for the linked repositories. The partial result evidence {{E349}} shows that {{E349.scored}} repositories returned a score, {{E349.unknown}} had an unknown state, and {{E349.low}} were classified as low confidence. Individual scorecard records include, for example, repository {{E219.repo}} with a score of {{E219.score}}, repository {{E220.repo}} with a score of {{E220.score}}, and repository {{E221.repo}} which returned an unknown state due to {{E221.reason}}. Several other dependencies have similar entries, some lacking a scorecard result."
+ },
+ {
+  "heading": "GUAC Graph Integration",
+  "text": "Cross\u2011checking against a GUAC provenance graph was skipped because the GUAC service was not running (reason code GUAC_NOT_RUNNING). This limitation is recorded in evidence {{E351}}."
+ },
+ {
+  "heading": "Summary of Findings",
+  "text": "The evidence collected provides a view of the dependency composition, identified vulnerabilities, source linkage, and available security scorecards. Some scorecards could not be obtained, and GUAC integration was unavailable, which may leave gaps in provenance verification."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "heading": "Repository Initialization",
+  "text": "The target repository was successfully cloned ({{E1}}). A CycloneDX SBOM was produced from the checkout ({{E3}})."
+ },
+ {
+  "heading": "Dependency Landscape",
+  "text": "The SBOM reports {{E3.packages}} packages across the project. Package sources include {{E3.by_type.github}} from GitHub and {{E3.by_type.cargo}} from the Cargo registry. The dependency graph contains {{E3.dependency_edges}} edges."
+ },
+ {
+  "heading": "Vulnerability Findings",
+  "text": "The vulnerability scan produced the following entries ({{E12}}):\n\n- {{E9.id}} affecting {{E9.package}} version {{E9.version}} ({{E9.ecosystem}}): {{E9.summary}}\n- {{E10.id}} affecting {{E10.package}} version {{E10.version}} ({{E10.ecosystem}}): {{E10.summary}}\n- {{E11.id}} affecting {{E11.package}} version {{E11.version}} ({{E11.ecosystem}}): {{E11.summary}}\n\nNo additional notices were reported by the scanner."
+ },
+ {
+  "heading": "Source Repository Linkage",
+  "text": "Linkage of packages to their source repositories was performed ({{E217}})."
+ },
+ {
+  "heading": "OpenSSF Scorecard Results",
+  "text": "Scorecard analysis was run for the linked repositories ({{E349}}). The tool was able to score {{E349.scored}} repositories, while {{E349.unknown}} repositories returned an unknown result and {{E349.low}} repositories received a low score. The overall status is partial."
+ },
+ {
+  "heading": "GUAC Integration",
+  "text": "Cross\u2011checking against a GUAC graph was skipped ({{E351}}) because the GUAC service was not running."
+ }
+]
