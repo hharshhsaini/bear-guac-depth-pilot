@@ -148,7 +148,7 @@ Scorecard result age for dependency rows: median 14 days, 90th percentile 42 day
 Flagged packages that share one source-repo owner (owner not named here): 4 cargo packages, 3 npm packages, 3 npm packages
 
 
-Greedy cover of the 8 roots that have any flagged dependency: cargo:cfg-if -> 3, npm:gopd -> 5, cargo:fnv -> 6, npm:rfdc -> 7, pypi:starlette -> 8
+Greedy cover of the 8 roots that have any flagged dependency: cargo:cfg-if -> 3, npm:get-intrinsic -> 5 (tied with 3 others), cargo:equivalent -> 6 (tied with 19 others), npm:abstract-logging -> 7 (tied with 11 others), pypi:starlette -> 8
 
 ## Fair reporting. Help cards for the most shared flagged packages
 

@@ -217,12 +217,17 @@ def analyze(dataset_path, out_dir):
     # Greedy: which few packages together reach the most affected roots.
     covered, picks = set(), []
     pool = dict(reach)
+    # Tie rule: most new roots, then most roots in total, then alphabetical by ecosystem:name.
     while pool and len(picks) < 5:
-        best = max(pool, key=lambda k: (len(pool[k] - covered), -len(k[1])))
-        if not pool[best] - covered:
+        gain = {k: len(pool[k] - covered) for k in pool}
+        top = max(gain.values())
+        if top == 0:
             break
+        tied = sorted((k for k in pool if gain[k] == top), key=lambda k: (-len(pool[k]), "%s:%s" % k))
+        best = tied[0]
         covered |= pool.pop(best)
-        picks.append({"package": "%s:%s" % best, "new_roots": None, "cumulative": len(covered)})
+        picks.append({"package": "%s:%s" % best, "new_roots": top, "cumulative": len(covered),
+                      "tied_with": len(tied) - 1})
     md.append("## Q3. Shared weak points\n\n" + table(
         ["Package", "Roots that pull it in", "Why flagged", "Repo Scorecard"],
         [["%s:%s" % k, len(reach[k]),
@@ -239,7 +244,8 @@ def analyze(dataset_path, out_dir):
                   + ", ".join("%d %s packages" % (n, e) for e, n in shared_owner))
     res["q3_owner_clusters"] = [n for _, n in shared_owner]
     md.append("\nGreedy cover of the %d roots that have any flagged dependency: " % len(roots_with_any)
-              + ", ".join("%s -> %d" % (p["package"], p["cumulative"]) for p in picks))
+              + ", ".join("%s -> %d%s" % (p["package"], p["cumulative"],
+                                          " (tied with %d others)" % p["tied_with"] if p["tied_with"] else "") for p in picks))
     res["q3"] = {"roots_with_any_flag": len(roots_with_any), "top": [["%s:%s" % k, len(reach[k])] for k in ranked[:10]], "greedy": picks}
 
     # ---------------- fair reporting: help cards ----------------

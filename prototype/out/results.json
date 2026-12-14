@@ -670,28 +670,33 @@
   "greedy": [
    {
     "cumulative": 3,
-    "new_roots": null,
-    "package": "cargo:cfg-if"
+    "new_roots": 3,
+    "package": "cargo:cfg-if",
+    "tied_with": 0
    },
    {
     "cumulative": 5,
-    "new_roots": null,
-    "package": "npm:gopd"
+    "new_roots": 2,
+    "package": "npm:get-intrinsic",
+    "tied_with": 3
    },
    {
     "cumulative": 6,
-    "new_roots": null,
-    "package": "cargo:fnv"
+    "new_roots": 1,
+    "package": "cargo:equivalent",
+    "tied_with": 19
    },
    {
     "cumulative": 7,
-    "new_roots": null,
-    "package": "npm:rfdc"
+    "new_roots": 1,
+    "package": "npm:abstract-logging",
+    "tied_with": 11
    },
    {
     "cumulative": 8,
-    "new_roots": null,
-    "package": "pypi:starlette"
+    "new_roots": 1,
+    "package": "pypi:starlette",
+    "tied_with": 0
    }
   ],
   "roots_with_any_flag": 8,
