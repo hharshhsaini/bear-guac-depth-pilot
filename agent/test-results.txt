@@ -1,16 +1,17 @@
-$ python3 -m pytest -q test_gate.py
-2 passed
-
 $ python3 test_gate.py
 ok    expect accept got accept all facts cited
-ok    expect reject got reject number typed by the model  -> section 0 has a number written by the model: 'a/b scores 3'
-ok    expect reject got reject a scale the model added  -> section 0 has a number written by the model: 'a/b scores  out of 10'
-ok    expect reject got reject digit in a heading  -> section 0 has a number written by the model: 'Top 5 risks'
-ok    expect reject got reject advisory ID typed by the model  -> section 0 has a number written by the model: 'serde_json has RUSTSEC-2026-0650'
-ok    expect reject got reject made-up CVE  -> section 0 has a number written by the model: 'serde_json has CVE-2099-1234'
+ok    expect reject got reject number typed by the model  -> section 0 has a number written by the model: 'a/b scores 3'; replace every number with a placeholder for the evidence it came from
+ok    expect reject got reject a scale the model added  -> section 0 has a number written by the model: 'a/b scores  out of 10'; replace every number with a placeholder for the evidence it came from
+ok    expect reject got reject digit in a heading  -> section 0 has a number written by the model: 'Top 5 risks'; replace every number with a placeholder for the evidence it came from
+ok    expect reject got reject advisory ID typed by the model  -> section 0 has a number written by the model: 'serde_json has RUSTSEC-2026-0650'; replace every number with a placeholder for the evidence it came from
+ok    expect reject got reject made-up CVE  -> section 0 has a number written by the model: 'serde_json has CVE-2099-1234'; replace every number with a placeholder for the evidence it came from
 ok    expect reject got reject cites evidence that doesn't exist  -> section 0 cites E9, which is not in the evidence
-ok    expect reject got reject asks for a field the evidence doesn't have  -> section 0 asks for E2.cvss, which that evidence doesn't have
+ok    expect reject got reject asks for a field the evidence doesn't have  -> section 0 asks for E2.cvss, which that evidence doesn't have; its fields are: id, package, version
 ok    expect accept got accept advisory cited
 ok    expect accept got accept words only
+ok    expect accept got accept nested field cited
+ok    expect reject got reject malformed placeholder  -> section 0 has a malformed placeholder {{E3.by_type[cargo]}}; write {{E12}} or {{E12.field}}
+ok    expect reject got reject number written in words  -> section 0 writes a number in words ('three'); use a placeholder for it
+ok    expect accept got accept 'one' as ordinary prose
 render: every value is tagged with its evidence ID
-10 of 10 gate cases behaved as expected
+14 of 14 gate cases behaved as expected

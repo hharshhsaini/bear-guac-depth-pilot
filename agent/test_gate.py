@@ -9,6 +9,7 @@ def store():
     s = Store(tempfile.mkdtemp())
     s.add("scorecard", "test", {"repo": "github.com/a/b", "score": 3.2, "state": "LOW"})
     s.add("vulnerability", "test", {"id": "RUSTSEC-2026-0650", "package": "serde_json", "version": "1.0.150"})
+    s.add("sbom", "test", {"packages": 209, "by_type": {"cargo": 184, "github-action": 25}})
     return s
 
 
@@ -24,6 +25,10 @@ CASES = [
     ([{"heading": "Advisories", "text": "See {{E2.cvss}}."}], False, "asks for a field the evidence doesn't have"),
     ([{"heading": "Advisories", "text": "{{E2.id}} affects {{E2.package}} {{E2.version}}."}], True, "advisory cited"),
     ([{"heading": "Health", "text": "No score is known for the other repository."}], True, "words only"),
+    ([{"heading": "SBOM", "text": "{{E3.by_type.cargo}} crates."}], True, "nested field cited"),
+    ([{"heading": "SBOM", "text": "{{E3.by_type[cargo]}} crates."}], False, "malformed placeholder"),
+    ([{"heading": "Advisories", "text": "The scan identified three advisories."}], False, "number written in words"),
+    ([{"heading": "Health", "text": "One of the repositories has no score."}], True, "'one' as ordinary prose"),
 ]
 
 

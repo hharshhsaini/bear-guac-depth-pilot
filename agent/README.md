@@ -5,12 +5,21 @@ OpenSSF Scorecard (and queries GUAC if one is running), and writes a short repor
 every value carries the ID of the evidence it came from.
 
 ```bash
+# model-driven, on Groq's free tier (key in agent/.env as GROQ_API_KEY=..., git-ignored)
+python3 agent.py https://github.com/mohu-org/mohu --commit 7bd6355d6f510102cbe1f2325b0e53fd29eb0f6f --backend groq --out runs/groq-gpt-oss-120b
+# fixed tool order and template wording, no model
 python3 agent.py https://github.com/mohu-org/mohu --commit 7bd6355d6f510102cbe1f2325b0e53fd29eb0f6f --no-llm
 python3 test_gate.py
 ```
 
-`runs/<owner>__<repo>/` keeps the pinned checkout, the SBOM, `evidence.jsonl` (one JSON line
-per fact, append-only) and `report.md`.
+Backends: `anthropic` (Claude, `claude-opus-5-5`, `ANTHROPIC_API_KEY`), `groq`
+(`openai/gpt-oss-120b` by default, `GROQ_API_KEY`), `gemini` (`GEMINI_API_KEY`) and
+`ollama` (a local model, no key). All but the first share one loop over the
+OpenAI-compatible chat API. The gate doesn't trust any of them.
+
+`runs/<backend>/<owner>__<repo>/` keeps the SBOM, `evidence.jsonl` (one JSON line per fact,
+append-only), `trace.jsonl` (one line per model turn), `sections.json` (what the model
+submitted) and `report.md`. The pinned checkout is cloned there too but not committed.
 
 ## What the model is allowed to do
 
@@ -28,8 +37,8 @@ placeholders from the store and tags each value with its ID, e.g. `3 [E12]`.
 
 ## Design choices
 
-- **Model and API.** Claude (`claude-opus-5-5`) through the plain Messages API with a loop
-  written here (`agent.py`, about 40 lines), not an agent framework. The loop is where the
+- **Model and API.** A loop written here (`agent.py`), not an agent framework: Claude through
+  the Messages API, or any model behind an OpenAI-compatible API (Groq, Gemini, Ollama). The loop is where the
   gate sits, so it should be code that can be read in full; the tools need local binaries
   (Syft, osv-scanner, GUAC), so the loop runs next to them. `strict` tool schemas keep tool
   inputs valid; server-side refusal fallbacks are on.
@@ -56,8 +65,9 @@ like for *my* repository?"
 ## How it is evaluated
 
 1. **Faithfulness (hard rule):** every value in a report traces to an evidence record
-   (checked by the gate; `test_gate.py` covers invented numbers, invented CVEs, a made-up
-   scale, a digit in a heading, missing evidence IDs and fields).
+   (checked by the gate; `test_gate.py` has 14 cases: invented numbers, numbers written as
+   words, invented CVEs, a made-up scale, a digit in a heading, missing evidence IDs and
+   fields, malformed and nested placeholders. Results: `test-results.txt`).
 2. **Agreement with the pipeline:** on the experiment's consumers and the prototype's
    roots, the evidence the agent collects must equal what the pipeline collects for the
    same pinned inputs (counts, scored/UNKNOWN repos, OSV IDs).
@@ -66,5 +76,26 @@ like for *my* repository?"
    with an accepted report, turns and tool calls used, gate rejections per run. Compared
    with the fixed-plan baseline, the model has to be at least as complete to be worth it.
 
-The model-driven run has not been run yet (no API key on the machine this was built on);
-only the tool chain, the gate and the no-LLM mode have.
+## The first model-driven run
+
+`runs/groq-gpt-oss-120b/mohu-org__mohu/` is `openai/gpt-oss-120b` on Groq's free tier,
+2026-12-15: 11 turns, 138 s, one accepted report. The trace shows the model running the six
+stages in order, asking for two kinds of evidence, then one gate rejection (it cited
+`E9.data.summary`; the record's field is `E9.summary`) and an accepted resubmission.
+
+Getting there found four problems, each now fixed and tested:
+
+- osv-scanner skips files matched by `.gitignore`, and the checkout lives under the
+  ignored `runs/` folder, so the scan found nothing (`--no-ignore`).
+- The gate only knew one-level fields, so a small local model (qwen3:8b) kept writing
+  `{{E3.by_type.cargo}}` and being told only that it had "written a number". Nested
+  fields are now allowed and every rejection says what to change.
+- An earlier accepted report said "three advisories" in words. The gate now rejects
+  counts written as words.
+- Groq's free tier allows 8,000 tokens a minute, so `list_evidence` now returns summary
+  records and only counts the hundreds of per-package ones.
+
+What the gate can't catch, the accepted report shows: it calls LOW scores "low-confidence
+scores" and says the notices have no details, when they are in the store. Every value is
+right and traceable; two phrases around them are wrong. That is what the human read in the
+evaluation is for.

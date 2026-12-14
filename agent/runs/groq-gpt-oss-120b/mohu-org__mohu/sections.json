@@ -1,0 +1,30 @@
+[
+ {
+  "heading": "Repository Overview",
+  "text": "The repository was cloned and pinned to a specific commit ({{E1}}). The primary lockfile identified was Cargo.lock."
+ },
+ {
+  "heading": "SBOM Summary",
+  "text": "A CycloneDX SBOM was generated ({{E3}}). The SBOM lists {{E3.packages}} packages and records {{E3.dependency_edges}} dependency edges. Package sources were identified as a mix of GitHub repositories, Cargo registry entries, and a small number of CI actions."
+ },
+ {
+  "heading": "Vulnerability Findings",
+  "text": "The vulnerability scan produced {{E12.vulnerabilities}} advisories. The advisories affect the serde_json crate version {{E9.version}} and are identified as {{E9.id}}, {{E10.id}}, and {{E11.id}}. Summaries are as follows:\n- {{E9.summary}}\n- {{E10.summary}}\n- {{E11.summary}}\nAdditional notices were reported ({{E12.notices}}) but no further vulnerability details were provided."
+ },
+ {
+  "heading": "Source Repository Linkage",
+  "text": "Repository linkage was performed ({{E217}}). The process identified registry metadata for the majority of packages, a number of CI actions, and a few packages without a known source."
+ },
+ {
+  "heading": "OpenSSF Scorecard Summary",
+  "text": "Scorecard retrieval was partially successful ({{E349}}). The scan produced {{E349.scored}} scored results, {{E349.unknown}} unknown results, and {{E349.low}} low\u2011confidence scores. Sample scorecard entries include:\n- Repository {{E219.repo}} with a score of {{E219.score}}\n- Repository {{E220.repo}} with a score of {{E220.score}}\n- Repository {{E221.repo}} returned an unknown state ({{E221.state}}) due to {{E221.reason}}\n- Repository {{E222.repo}} received a low score of {{E222.score}}\n- Repository {{E224.repo}} achieved an OK score of {{E224.score}}\n- Repository {{E231.repo}} returned an unknown state ({{E231.state}}) due to {{E231.reason}}\nThese entries illustrate the range of scorecard outcomes across the linked dependencies."
+ },
+ {
+  "heading": "GUAC Integration Status",
+  "text": "Cross\u2011checking against a GUAC graph was skipped ({{E351}}) because the GUAC service was not running."
+ },
+ {
+  "heading": "Conclusion",
+  "text": "The evidence collected provides a view of the dependency composition, known vulnerabilities, source linkage, and security scorecard results for the repository. Some scorecard data is missing or unknown, and GUAC verification could not be performed. All findings are presented as recorded without interpretation of risk level."
+ }
+]

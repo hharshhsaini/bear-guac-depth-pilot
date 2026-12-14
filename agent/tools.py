@@ -118,7 +118,8 @@ def scan_vulns(store):
     (unmaintained, unsound) are kept apart from vulnerabilities."""
     store.need("clone")
     src = os.path.join(store.run_dir, "src")
-    code, out, err = _run(["osv-scanner", "scan", "source", "-r", src, "--format", "json"])
+    # --no-ignore: the checkout sits under runs/, which this repo's .gitignore excludes
+    code, out, err = _run(["osv-scanner", "scan", "source", "--no-ignore", "-r", src, "--format", "json"])
     if not out.strip():
         store.stage("vulns", "failed", "OSV_SCANNER_FAILED")
         return {"status": "failed", "reason": "OSV_SCANNER_FAILED", "detail": err[-300:]}
@@ -239,8 +240,17 @@ def query_guac(store):
     return {"status": "ok", "evidence": eid}
 
 
-def list_evidence(store, kind=None):
-    """What the store holds, so the model can pick IDs to cite. Never more than the summary."""
-    rows = [e for e in store.items.values() if kind is None or e["kind"] == kind]
-    return {"stages": store.state, "count": len(rows),
-            "items": [{"id": e["id"], "kind": e["kind"], "data": e["data"]} for e in rows[:200]]}
+BULK = ("repo_link", "scorecard")  # one record per package or repository: hundreds of them
+
+
+def list_evidence(store, kind=None, limit=25):
+    """What the store holds, so the model can pick IDs to cite. Without a kind it returns the
+    summary records and only counts the bulk ones, which keeps the answer small enough for a
+    free-tier model's per-request token limit."""
+    every = list(store.items.values())
+    rows = [e for e in every if (e["kind"] == kind if kind else e["kind"] not in BULK)]
+    out = {"stages": store.state, "count": len(rows), "shown": min(len(rows), limit),
+           "items": [{"id": e["id"], "kind": e["kind"], "data": e["data"]} for e in rows[:limit]]}
+    if not kind:
+        out["also_stored"] = {k: sum(e["kind"] == k for e in every) for k in BULK}
+    return out
