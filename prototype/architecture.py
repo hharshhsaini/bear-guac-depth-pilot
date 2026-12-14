@@ -15,7 +15,7 @@ BOXES = {
     "sample":   (X[0], Y[0], "1. Sample", "strata by package reach\nseeded draw, 7+7+6\npinned release, cutoff", "#E8EEF7", NAVY, "-"),
     "resolve":  (X[1], Y[0], "2. Resolve", "npm / uv / cargo lockfile\npinned environment\nSyft -> CycloneDX 1.6", "#E8EEF7", NAVY, "-"),
     "validate": (X[2], Y[0], "3. Validate the graph", "entry-order check\nSyft vs native depth\ndeps.dev drift check", "#FCEFD6", "#B7791F", "-"),
-    "guac":     (X[2], Y[1], "4. GUAC", "IsDependency, HasSourceAt\nCertifyScorecard\nCertifyVuln (OSV)", "#E4F2E7", "#2F7D44", "-"),
+    "guac":     (X[2], Y[1], "4. GUAC", "IsDependency (SBOM)\nHasSourceAt, CertifyVuln\nCertifyScorecard", "#E4F2E7", "#2F7D44", "-"),
     "query":    (X[1], Y[1], "5. Query", "GraphQL: one row per\nroot x package (purl)\ndepth, state, reason", "#E4F2E7", "#2F7D44", "-"),
     "analyze":  (X[0], Y[1], "6. Analyze", "Q1 gaps, Q2 risk + depth\nQ3 shared weak points\nranges, threshold grid", "#E8EEF7", NAVY, "-"),
     "gate":     (X[0], Y[2], "Disclosure gate", "public OSV advisories only\nanything new goes\nprivately to maintainers", "#FDE4E2", "#C0392B", "-"),
@@ -48,8 +48,8 @@ ax.set_xlim(0, 11.0); ax.set_ylim(0, 6.75); ax.axis("off")
 for k, (x, y, title, body, fc, ec, ls) in BOXES.items():
     ax.add_patch(FancyBboxPatch((x, y), W, H, boxstyle="round,pad=0.02,rounding_size=0.12",
                                 fc=fc, ec=ec, lw=2.0 if ls == "--" or k in ("gate", "validate") else 1.4, linestyle=ls))
-    ax.text(x + W / 2, y + H - 0.32, title, ha="center", va="center", fontsize=17, weight="bold", color=ec)
-    ax.text(x + W / 2, y + H / 2 - 0.2, body, ha="center", va="center", fontsize=14.5, linespacing=1.3, color="#222")
+    ax.text(x + W / 2, y + H - 0.32, title, ha="center", va="center", fontsize=18.5, weight="bold", color=ec)
+    ax.text(x + W / 2, y + H / 2 - 0.2, body, ha="center", va="center", fontsize=16, linespacing=1.3, color="#222")
 for a, b, label, dashed in ARROWS:
     sa, sb = sides(a, b)
     p1, p2 = port(a, sa), port(b, sb)
@@ -59,10 +59,10 @@ for a, b, label, dashed in ARROWS:
     if label:
         mx, my = (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2
         if abs(p1[0] - p2[0]) < 0.01:
-            ax.text(mx + 0.1, my, label, ha="left", va="center", fontsize=13, style="italic",
+            ax.text(mx + 0.1, my, label, ha="left", va="center", fontsize=14, style="italic",
                     color="#7D3C98" if dashed else "#444")
         else:
-            ax.text(mx, my + 0.18, label, ha="center", va="bottom", fontsize=13, style="italic", color="#444")
+            ax.text(mx, my + 0.18, label, ha="center", va="bottom", fontsize=14, style="italic", color="#444")
 fig.tight_layout(pad=0.2)
 fig.savefig(OUT)
 print(OUT)
