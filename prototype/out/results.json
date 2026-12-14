@@ -739,9 +739,9 @@
   ]
  },
  "q3_owner_clusters": [
+  4,
   3,
-  3,
-  4
+  3
  ],
  "thresholds": {
   "check_variants": {

@@ -327,6 +327,7 @@ def main():
                 "missing": reason or sc_reason or ("OSV_LOOKUP_FAILED" if vulns is None else None),
             })
 
+    rows.sort(key=lambda r: (r["root"], r["depth"], r["ecosystem"], r["package"], r["version"]))
     with open(os.path.join(OUT, "dataset.json"), "w") as f:
         json.dump({"roots": [g["root"] for g in graphs.values()], "rows": rows,
                    "graph_validation": validation, "attrition": attrition,
