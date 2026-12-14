@@ -92,7 +92,8 @@ Five runs of `openai/gpt-oss-120b` on Groq's free tier, Mohu at `7bd6355`, 2026-
 | accepted report | 5 of 5 |
 | turns | 10, 11, 11, 11, 14 (limit 20) |
 | gate rejections | 1 each: four cited `E9.data.package` for `E9.package`, one wrote "Three" |
-| evidence (209 packages, 3 vulnerabilities, 36 LOW) | identical in all 5 |
+| stages | all six called in order; GUAC skipped each time (`GUAC_NOT_RUNNING`, no server running) |
+| evidence (184 crates, 25 GitHub Actions, 3 vulnerabilities, 36 LOW repositories) | identical in all 5 |
 | report calls LOW scores "low confidence" | 3 of 5 |
 
 A sixth run hit Groq's free limit of 100 requests a day and was stopped. Five runs on one
