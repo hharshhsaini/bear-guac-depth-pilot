@@ -1,5 +1,7 @@
 # Testing dependency depth in GUAC
 
+> There's now also an [end-to-end prototype](prototype/) of the full study pipeline (Syft or deps.dev graphs, Scorecard, OSV) on 11 releases across npm, PyPI and Cargo.
+
 While looking at the [BEAR LFX project](https://mentorship.linuxfoundation.org/programs/fa3d8ae0-1ee1-4589-9d9e-00a9b3edd61a), I wanted to check something simple. If the dependency graph stays the same, does GUAC give the same answer when the SBOM entries appear in a different order?
 
 I tried it with three npm releases. Reversing the dependency entries dropped the indirect count to zero in all three on the baseline. With the patch in [GUAC #3361](https://github.com/guacsec/guac/pull/3361), both orders produced the same classifications.
