@@ -1,0 +1,816 @@
+{
+ "attrition": [
+  {
+   "reason": "GRAPH_UNRESOLVED: hyper_util/^0.1.3: no candidates found",
+   "root": "cargo:reqwest@0.12.9"
+  },
+  {
+   "reason": "GRAPH_UNRESOLVED: const_str/^0.5: no candidates found",
+   "root": "cargo:actix-web@4.9.0"
+  },
+  {
+   "reason": "GRAPH_UNRESOLVED: snapbox/^0.6.0: no candidates found",
+   "root": "cargo:clap@4.5.23"
+  }
+ ],
+ "depth_curve": [
+  {
+   "dep_versions": 127,
+   "depth": 1,
+   "roots_osv": 2,
+   "roots_weak": 4,
+   "unknown_share": 0.15
+  },
+  {
+   "dep_versions": 274,
+   "depth": 2,
+   "roots_osv": 3,
+   "roots_weak": 7,
+   "unknown_share": 0.182
+  },
+  {
+   "dep_versions": 356,
+   "depth": 3,
+   "roots_osv": 3,
+   "roots_weak": 7,
+   "unknown_share": 0.188
+  },
+  {
+   "dep_versions": 382,
+   "depth": 4,
+   "roots_osv": 3,
+   "roots_weak": 7,
+   "unknown_share": 0.196
+  },
+  {
+   "dep_versions": 402,
+   "depth": 5,
+   "roots_osv": 3,
+   "roots_weak": 7,
+   "unknown_share": 0.201
+  },
+  {
+   "dep_versions": 403,
+   "depth": 6,
+   "roots_osv": 3,
+   "roots_weak": 7,
+   "unknown_share": 0.203
+  }
+ ],
+ "graph_validation": [
+  {
+   "depsdev_only": [
+    "async-function@1.0.0",
+    "async-generator-function@1.0.0",
+    "generator-function@2.0.1",
+    "get-intrinsic@1.3.1"
+   ],
+   "depsdev_same_versions_as_npm": 21,
+   "depsdev_versions": 25,
+   "depth_disagreements": [],
+   "npm_versions": 22,
+   "root": "npm:axios@1.13.2",
+   "same_depth_label": 22,
+   "same_versions": 22,
+   "syft_versions": 22
+  },
+  {
+   "depsdev_only": [
+    "async-function@1.0.0",
+    "async-generator-function@1.0.0",
+    "generator-function@2.0.1",
+    "get-intrinsic@1.3.1",
+    "qs@6.17.2"
+   ],
+   "depsdev_same_versions_as_npm": 63,
+   "depsdev_versions": 68,
+   "depth_disagreements": [
+    "content-type@2.1.0 syft=direct npm=transitive"
+   ],
+   "npm_versions": 65,
+   "root": "npm:express@5.1.0",
+   "same_depth_label": 64,
+   "same_versions": 65,
+   "syft_versions": 65
+  },
+  {
+   "depsdev_only": [
+    "light-my-request@6.8.4",
+    "set-cookie-parser@4.1.0"
+   ],
+   "depsdev_same_versions_as_npm": 46,
+   "depsdev_versions": 48,
+   "depth_disagreements": [
+    "fast-json-stringify@7.4.1 syft=direct npm=transitive"
+   ],
+   "npm_versions": 48,
+   "root": "npm:fastify@5.3.2",
+   "same_depth_label": 47,
+   "same_versions": 48,
+   "syft_versions": 48
+  }
+ ],
+ "help_cards": [
+  {
+   "needs_people": [
+    "CII-Best-Practices",
+    "Code-Review",
+    "Fuzzing",
+    "Maintained"
+   ],
+   "package": "cargo:cfg-if",
+   "public_advisories": [],
+   "quick_wins": [
+    "turn on branch protection (admin setting)",
+    "pin actions and install steps to hashes",
+    "turn on a static analysis workflow",
+    "set read-only token permissions in workflows"
+   ],
+   "roots": 3
+  },
+  {
+   "needs_people": [
+    "CII-Best-Practices",
+    "Code-Review",
+    "Fuzzing",
+    "Maintained"
+   ],
+   "package": "cargo:equivalent",
+   "public_advisories": [],
+   "quick_wins": [
+    "pin actions and install steps to hashes",
+    "turn on a static analysis workflow",
+    "add a SECURITY.md",
+    "set read-only token permissions in workflows"
+   ],
+   "roots": 2
+  },
+  {
+   "needs_people": [
+    "CII-Best-Practices",
+    "Code-Review",
+    "Fuzzing",
+    "Maintained"
+   ],
+   "package": "cargo:ppv-lite86",
+   "public_advisories": [],
+   "quick_wins": [
+    "turn on branch protection (admin setting)",
+    "pin actions and install steps to hashes",
+    "turn on a static analysis workflow",
+    "add a SECURITY.md",
+    "set read-only token permissions in workflows"
+   ],
+   "roots": 2
+  },
+  {
+   "needs_people": [
+    "CII-Best-Practices",
+    "Code-Review"
+   ],
+   "package": "cargo:serde_json",
+   "public_advisories": [
+    "RUSTSEC-2026-0649",
+    "RUSTSEC-2026-0650",
+    "RUSTSEC-2026-0659"
+   ],
+   "quick_wins": [
+    "pin actions and install steps to hashes",
+    "turn on a static analysis workflow",
+    "add a SECURITY.md"
+   ],
+   "roots": 2
+  },
+  {
+   "needs_people": [
+    "CII-Best-Practices",
+    "Code-Review",
+    "Fuzzing",
+    "Maintained"
+   ],
+   "package": "npm:get-intrinsic",
+   "public_advisories": [],
+   "quick_wins": [
+    "pin actions and install steps to hashes",
+    "turn on a static analysis workflow",
+    "set read-only token permissions in workflows"
+   ],
+   "roots": 2
+  }
+ ],
+ "missing": {
+  "reasons": {
+   "cargo": {
+    "NO_SCORECARD_RESULT": 40,
+    "NO_SOURCE_REPO_LINK": 1,
+    "complete": 207
+   },
+   "npm": {
+    "NO_SCORECARD_RESULT": 36,
+    "complete": 99
+   },
+   "pypi": {
+    "NO_SCORECARD_RESULT": 5,
+    "complete": 15
+   }
+  },
+  "repo_link": {
+   "cargo": {
+    "none": 1,
+    "registry metadata": 247
+   },
+   "npm": {
+    "attested": 28,
+    "registry metadata": 107
+   },
+   "pypi": {
+    "registry metadata": 20
+   }
+  },
+  "scorecard_age_days": {
+   "median": 14,
+   "p90": 42
+  }
+ },
+ "n_roots": 11,
+ "osv_notices": [
+  "RUSTSEC-2025-0023 (unsound)",
+  "RUSTSEC-2025-0141 (unmaintained)",
+  "RUSTSEC-2026-0097 (unsound)",
+  "RUSTSEC-2026-0386 (unsound)",
+  "RUSTSEC-2026-0441 (unmaintained)"
+ ],
+ "q1": {
+  "Binary-Artifacts": {
+   "cargo": {
+    "fail": 1,
+    "repos": 87,
+    "usable": 87
+   },
+   "npm": {
+    "fail": 0,
+    "repos": 91,
+    "usable": 91
+   },
+   "pypi": {
+    "fail": 0,
+    "repos": 16,
+    "usable": 16
+   }
+  },
+  "Branch-Protection": {
+   "cargo": {
+    "fail": 52,
+    "repos": 87,
+    "usable": 56
+   },
+   "npm": {
+    "fail": 60,
+    "repos": 91,
+    "usable": 66
+   },
+   "pypi": {
+    "fail": 8,
+    "repos": 16,
+    "usable": 12
+   }
+  },
+  "CI-Tests": {
+   "cargo": {
+    "fail": 0,
+    "repos": 87,
+    "usable": 2
+   },
+   "npm": {
+    "fail": 9,
+    "repos": 91,
+    "usable": 24
+   },
+   "pypi": {
+    "fail": 0,
+    "repos": 16,
+    "usable": 3
+   }
+  },
+  "CII-Best-Practices": {
+   "cargo": {
+    "fail": 87,
+    "repos": 87,
+    "usable": 87
+   },
+   "npm": {
+    "fail": 89,
+    "repos": 91,
+    "usable": 91
+   },
+   "pypi": {
+    "fail": 14,
+    "repos": 16,
+    "usable": 16
+   }
+  },
+  "Code-Review": {
+   "cargo": {
+    "fail": 48,
+    "repos": 87,
+    "usable": 87
+   },
+   "npm": {
+    "fail": 56,
+    "repos": 91,
+    "usable": 91
+   },
+   "pypi": {
+    "fail": 8,
+    "repos": 16,
+    "usable": 16
+   }
+  },
+  "Contributors": {
+   "cargo": {
+    "fail": 0,
+    "repos": 87,
+    "usable": 2
+   },
+   "npm": {
+    "fail": 0,
+    "repos": 91,
+    "usable": 24
+   },
+   "pypi": {
+    "fail": 0,
+    "repos": 16,
+    "usable": 3
+   }
+  },
+  "Dangerous-Workflow": {
+   "cargo": {
+    "fail": 0,
+    "repos": 87,
+    "usable": 82
+   },
+   "npm": {
+    "fail": 0,
+    "repos": 91,
+    "usable": 75
+   },
+   "pypi": {
+    "fail": 0,
+    "repos": 16,
+    "usable": 16
+   }
+  },
+  "Dependency-Update-Tool": {
+   "cargo": {
+    "fail": 1,
+    "repos": 87,
+    "usable": 2
+   },
+   "npm": {
+    "fail": 0,
+    "repos": 91,
+    "usable": 24
+   },
+   "pypi": {
+    "fail": 0,
+    "repos": 16,
+    "usable": 3
+   }
+  },
+  "Fuzzing": {
+   "cargo": {
+    "fail": 70,
+    "repos": 87,
+    "usable": 87
+   },
+   "npm": {
+    "fail": 90,
+    "repos": 91,
+    "usable": 91
+   },
+   "pypi": {
+    "fail": 5,
+    "repos": 16,
+    "usable": 16
+   }
+  },
+  "License": {
+   "cargo": {
+    "fail": 1,
+    "repos": 87,
+    "usable": 87
+   },
+   "npm": {
+    "fail": 1,
+    "repos": 91,
+    "usable": 91
+   },
+   "pypi": {
+    "fail": 0,
+    "repos": 16,
+    "usable": 16
+   }
+  },
+  "Maintained": {
+   "cargo": {
+    "fail": 42,
+    "repos": 87,
+    "usable": 87
+   },
+   "npm": {
+    "fail": 65,
+    "repos": 91,
+    "usable": 91
+   },
+   "pypi": {
+    "fail": 2,
+    "repos": 16,
+    "usable": 16
+   }
+  },
+  "Packaging": {
+   "cargo": {
+    "fail": 0,
+    "repos": 87,
+    "usable": 4
+   },
+   "npm": {
+    "fail": 0,
+    "repos": 91,
+    "usable": 7
+   },
+   "pypi": {
+    "fail": 0,
+    "repos": 16,
+    "usable": 11
+   }
+  },
+  "Pinned-Dependencies": {
+   "cargo": {
+    "fail": 66,
+    "repos": 87,
+    "usable": 82
+   },
+   "npm": {
+    "fail": 48,
+    "repos": 91,
+    "usable": 75
+   },
+   "pypi": {
+    "fail": 5,
+    "repos": 16,
+    "usable": 16
+   }
+  },
+  "SAST": {
+   "cargo": {
+    "fail": 80,
+    "repos": 87,
+    "usable": 87
+   },
+   "npm": {
+    "fail": 55,
+    "repos": 91,
+    "usable": 90
+   },
+   "pypi": {
+    "fail": 10,
+    "repos": 16,
+    "usable": 16
+   }
+  },
+  "Security-Policy": {
+   "cargo": {
+    "fail": 54,
+    "repos": 87,
+    "usable": 87
+   },
+   "npm": {
+    "fail": 25,
+    "repos": 91,
+    "usable": 91
+   },
+   "pypi": {
+    "fail": 4,
+    "repos": 16,
+    "usable": 16
+   }
+  },
+  "Signed-Releases": {
+   "cargo": {
+    "fail": 0,
+    "repos": 87,
+    "usable": 0
+   },
+   "npm": {
+    "fail": 0,
+    "repos": 91,
+    "usable": 0
+   },
+   "pypi": {
+    "fail": 3,
+    "repos": 16,
+    "usable": 8
+   }
+  },
+  "Token-Permissions": {
+   "cargo": {
+    "fail": 46,
+    "repos": 87,
+    "usable": 82
+   },
+   "npm": {
+    "fail": 28,
+    "repos": 91,
+    "usable": 75
+   },
+   "pypi": {
+    "fail": 7,
+    "repos": 16,
+    "usable": 16
+   }
+  },
+  "Vulnerabilities": {
+   "cargo": {
+    "fail": 0,
+    "repos": 87,
+    "usable": 2
+   },
+   "npm": {
+    "fail": 5,
+    "repos": 91,
+    "usable": 24
+   },
+   "pypi": {
+    "fail": 0,
+    "repos": 16,
+    "usable": 3
+   }
+  }
+ },
+ "q2": {
+  "direct": 2,
+  "full": 3,
+  "good_roots": 5,
+  "per_root": {
+   "cargo:hyper@1.5.1": {
+    "first_signal_depth": 1,
+    "good_root": false,
+    "osv_all": 1,
+    "osv_direct": 1,
+    "root_score": 5.9,
+    "unknown": 5,
+    "weak_all": 7,
+    "weak_direct": 4
+   },
+   "cargo:rand@0.8.5": {
+    "first_signal_depth": 2,
+    "good_root": false,
+    "osv_all": 0,
+    "osv_direct": 0,
+    "root_score": 6,
+    "unknown": 2,
+    "weak_all": 2,
+    "weak_direct": 0
+   },
+   "cargo:serde_json@1.0.133": {
+    "first_signal_depth": 2,
+    "good_root": false,
+    "osv_all": 0,
+    "osv_direct": 0,
+    "root_score": 6.5,
+    "unknown": 5,
+    "weak_all": 3,
+    "weak_direct": 0
+   },
+   "cargo:tokio@1.42.0": {
+    "first_signal_depth": 1,
+    "good_root": false,
+    "osv_all": 2,
+    "osv_direct": 0,
+    "root_score": 6.9,
+    "unknown": 29,
+    "weak_all": 16,
+    "weak_direct": 2
+   },
+   "npm:axios@1.13.2": {
+    "first_signal_depth": 2,
+    "good_root": true,
+    "osv_all": 0,
+    "osv_direct": 0,
+    "root_score": 7.4,
+    "unknown": 9,
+    "weak_all": 9,
+    "weak_direct": 0
+   },
+   "npm:express@5.1.0": {
+    "first_signal_depth": 1,
+    "good_root": true,
+    "osv_all": 0,
+    "osv_direct": 0,
+    "root_score": 8.9,
+    "unknown": 16,
+    "weak_all": 18,
+    "weak_direct": 5
+   },
+   "npm:fastify@5.3.2": {
+    "first_signal_depth": 1,
+    "good_root": true,
+    "osv_all": 0,
+    "osv_direct": 0,
+    "root_score": 8.4,
+    "unknown": 11,
+    "weak_all": 11,
+    "weak_direct": 2
+   },
+   "pypi:django@5.1.4": {
+    "first_signal_depth": null,
+    "good_root": false,
+    "osv_all": 0,
+    "osv_direct": 0,
+    "root_score": 6.8,
+    "unknown": 0,
+    "weak_all": 0,
+    "weak_direct": 0
+   },
+   "pypi:fastapi@0.115.6": {
+    "first_signal_depth": 1,
+    "good_root": false,
+    "osv_all": 1,
+    "osv_direct": 1,
+    "root_score": null,
+    "unknown": 1,
+    "weak_all": 0,
+    "weak_direct": 0
+   },
+   "pypi:flask@3.1.0": {
+    "first_signal_depth": null,
+    "good_root": true,
+    "osv_all": 0,
+    "osv_direct": 0,
+    "root_score": 7.1,
+    "unknown": 3,
+    "weak_all": 0,
+    "weak_direct": 0
+   },
+   "pypi:requests@2.32.3": {
+    "first_signal_depth": null,
+    "good_root": true,
+    "osv_all": 0,
+    "osv_direct": 0,
+    "root_score": 7.7,
+    "unknown": 1,
+    "weak_all": 0,
+    "weak_direct": 0
+   }
+  },
+  "upper": 5
+ },
+ "q3": {
+  "greedy": [
+   {
+    "cumulative": 3,
+    "new_roots": null,
+    "package": "cargo:cfg-if"
+   },
+   {
+    "cumulative": 5,
+    "new_roots": null,
+    "package": "npm:gopd"
+   },
+   {
+    "cumulative": 6,
+    "new_roots": null,
+    "package": "cargo:fnv"
+   },
+   {
+    "cumulative": 7,
+    "new_roots": null,
+    "package": "npm:rfdc"
+   },
+   {
+    "cumulative": 8,
+    "new_roots": null,
+    "package": "pypi:starlette"
+   }
+  ],
+  "roots_with_any_flag": 8,
+  "top": [
+   [
+    "cargo:cfg-if",
+    3
+   ],
+   [
+    "cargo:equivalent",
+    2
+   ],
+   [
+    "cargo:ppv-lite86",
+    2
+   ],
+   [
+    "cargo:serde_json",
+    2
+   ],
+   [
+    "npm:get-intrinsic",
+    2
+   ],
+   [
+    "npm:gopd",
+    2
+   ],
+   [
+    "npm:has-symbols",
+    2
+   ],
+   [
+    "npm:hasown",
+    2
+   ],
+   [
+    "cargo:addr2line",
+    1
+   ],
+   [
+    "cargo:autocfg",
+    1
+   ]
+  ]
+ },
+ "q3_owner_clusters": [
+  3,
+  3,
+  4
+ ],
+ "thresholds": {
+  "check_variants": {
+   "Code-Review < 5": {
+    "dep_rows_with_check": 321,
+    "good_roots_hit": 5
+   },
+   "Maintained < 5": {
+    "dep_rows_with_check": 321,
+    "good_roots_hit": 4
+   },
+   "Vulnerabilities < 10": {
+    "dep_rows_with_check": 36,
+    "good_roots_hit": 2
+   },
+   "overall < 4": {
+    "dep_rows_with_check": 321,
+    "good_roots_hit": 3
+   }
+  },
+  "grid": {
+   "6.0|3.0": [
+    4,
+    9
+   ],
+   "6.0|4.0": [
+    6,
+    9
+   ],
+   "6.0|5.0": [
+    7,
+    9
+   ],
+   "6.0|6.0": [
+    8,
+    9
+   ],
+   "7.0|3.0": [
+    3,
+    5
+   ],
+   "7.0|4.0": [
+    3,
+    5
+   ],
+   "7.0|5.0": [
+    3,
+    5
+   ],
+   "7.0|6.0": [
+    4,
+    5
+   ],
+   "8.0|3.0": [
+    2,
+    2
+   ],
+   "8.0|4.0": [
+    2,
+    2
+   ],
+   "8.0|5.0": [
+    2,
+    2
+   ],
+   "8.0|6.0": [
+    2,
+    2
+   ]
+  }
+ }
+}
