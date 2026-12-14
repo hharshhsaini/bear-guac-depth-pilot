@@ -80,18 +80,31 @@ def run_llm(store, repo_url, commit):
     import anthropic
     client = anthropic.Anthropic()
     messages = [{"role": "user", "content": "Analyse %s and submit the report." % repo_url}]
-    for turn in range(MAX_TURNS):
+    # trace.jsonl: one line per turn with what the model asked for and what came back, so a
+    # reader can follow the run without the API. Model text is kept; thinking is not returned.
+    trace = open(os.path.join(store.run_dir, "trace.jsonl"), "w")
+
+    def log(**kw):
+        trace.write(json.dumps(kw, sort_keys=True) + "\n")
+        trace.flush()
+
+    for turn in range(1, MAX_TURNS + 1):
         resp = client.beta.messages.create(
             model=MODEL, max_tokens=16000, system=SYSTEM, tools=tool_defs(), messages=messages,
             output_config={"effort": "medium"},
             betas=["server-side-fallback-2026-07-01"],
             extra_body={"fallbacks": "default"})  # refusal fallback; older SDKs have no keyword for it
         messages.append({"role": "assistant", "content": resp.content})
+        step = {"turn": turn, "model": resp.model, "stop_reason": resp.stop_reason,
+                "tokens": {"in": resp.usage.input_tokens, "out": resp.usage.output_tokens},
+                "text": " ".join(b.text for b in resp.content if b.type == "text")[:600], "calls": []}
         if resp.stop_reason == "refusal":
+            log(**step)
             store.stage("report", "failed", "MODEL_REFUSED")
             return None
         uses = [b for b in resp.content if b.type == "tool_use"]
         if not uses:
+            log(**step)
             messages.append({"role": "user", "content": "Use submit_report to finish."})
             continue
         results = []
@@ -99,12 +112,20 @@ def run_llm(store, repo_url, commit):
             if u.name == "submit_report":
                 problems = validate(u.input["sections"], store)
                 if not problems:
+                    step["calls"].append({"tool": u.name, "result": "accepted",
+                                          "headings": [x["heading"] for x in u.input["sections"]]})
+                    log(**step)
                     store.stage("report", "ok")
+                    open(os.path.join(store.run_dir, "sections.json"), "w").write(json.dumps(u.input["sections"], indent=1))
                     return u.input["sections"]
                 out, err = {"status": "rejected", "problems": problems}, True
+                step["calls"].append({"tool": u.name, "result": "rejected by gate", "problems": problems})
             else:
                 out, err = call(store, u.name, u.input, commit)
+                step["calls"].append({"tool": u.name, "input": u.input, "error": err,
+                                      **{k: out[k] for k in ("status", "reason", "evidence") if k in out}})
             results.append({"type": "tool_result", "tool_use_id": u.id, "content": json.dumps(out), "is_error": err})
+        log(**step)
         messages.append({"role": "user", "content": results})
     store.stage("report", "failed", "TURN_LIMIT")
     return None
@@ -152,6 +173,8 @@ def main():
     store = Store(os.path.join(a.out, slug))
     t0 = time.time()
     use_llm = not a.no_llm and (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+    if not a.no_llm and not use_llm:
+        print("no ANTHROPIC_API_KEY: running the fixed plan, and the report says so")
     if use_llm:
         sections = run_llm(store, a.repo_url, a.commit)
     else:

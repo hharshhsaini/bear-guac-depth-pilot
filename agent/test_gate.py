@@ -41,6 +41,17 @@ def test_render_tags_every_value_with_its_evidence():
 
 
 if __name__ == "__main__":
-    test_gate()
+    # Prints one line per case with the gate's own reason, so the saved output shows what
+    # each rejection looked like, not only that it happened.
+    s = store()
+    failed = 0
+    for sections, ok, why in CASES:
+        problems = validate(sections, s)
+        good = (not problems) == ok
+        failed += not good
+        print("%s  expect %-6s got %-6s %s%s" % ("ok  " if good else "FAIL", "accept" if ok else "reject",
+              "reject" if problems else "accept", why, ("  -> " + problems[0]) if problems else ""))
     test_render_tags_every_value_with_its_evidence()
-    print("%d gate cases passed" % len(CASES))
+    print("render: every value is tagged with its evidence ID")
+    print("%d of %d gate cases behaved as expected" % (len(CASES) - failed, len(CASES)))
+    raise SystemExit(1 if failed else 0)

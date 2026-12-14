@@ -1,0 +1,16 @@
+$ python3 -m pytest -q test_gate.py
+2 passed
+
+$ python3 test_gate.py
+ok    expect accept got accept all facts cited
+ok    expect reject got reject number typed by the model  -> section 0 has a number written by the model: 'a/b scores 3'
+ok    expect reject got reject a scale the model added  -> section 0 has a number written by the model: 'a/b scores  out of 10'
+ok    expect reject got reject digit in a heading  -> section 0 has a number written by the model: 'Top 5 risks'
+ok    expect reject got reject advisory ID typed by the model  -> section 0 has a number written by the model: 'serde_json has RUSTSEC-2026-0650'
+ok    expect reject got reject made-up CVE  -> section 0 has a number written by the model: 'serde_json has CVE-2099-1234'
+ok    expect reject got reject cites evidence that doesn't exist  -> section 0 cites E9, which is not in the evidence
+ok    expect reject got reject asks for a field the evidence doesn't have  -> section 0 asks for E2.cvss, which that evidence doesn't have
+ok    expect accept got accept advisory cited
+ok    expect accept got accept words only
+render: every value is tagged with its evidence ID
+10 of 10 gate cases behaved as expected
