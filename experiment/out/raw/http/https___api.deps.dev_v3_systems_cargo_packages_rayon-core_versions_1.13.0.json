@@ -1,0 +1,42 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "Apache-2.0 OR MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/rayon-rs/rayon"
+   },
+   {
+    "label": "DOCUMENTATION",
+    "url": "https://docs.rs/rayon-core/"
+   }
+  ],
+  "publishedAt": "2025-08-12T23:21:51Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/rayon-rs/rayon"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "rayon-core",
+   "system": "CARGO",
+   "version": "1.13.0"
+  }
+ },
+ "status": 200
+}

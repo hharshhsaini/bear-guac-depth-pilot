@@ -1,0 +1,46 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "Apache-2.0 OR MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/rust-num/num-traits"
+   },
+   {
+    "label": "HOMEPAGE",
+    "url": "https://github.com/rust-num/num-traits"
+   },
+   {
+    "label": "DOCUMENTATION",
+    "url": "https://docs.rs/num-traits"
+   }
+  ],
+  "publishedAt": "2024-05-03T21:27:39Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/rust-num/num-traits"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "num-traits",
+   "system": "CARGO",
+   "version": "0.2.19"
+  }
+ },
+ "status": 200
+}

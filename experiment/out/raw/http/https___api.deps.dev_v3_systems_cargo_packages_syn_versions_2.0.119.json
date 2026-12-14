@@ -1,0 +1,42 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": false,
+  "isDeprecated": false,
+  "licenses": [
+   "Apache-2.0 OR MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/dtolnay/syn"
+   },
+   {
+    "label": "DOCUMENTATION",
+    "url": "https://docs.rs/syn"
+   }
+  ],
+  "publishedAt": "2026-07-15T00:23:48Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/dtolnay/syn"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "syn",
+   "system": "CARGO",
+   "version": "2.0.119"
+  }
+ },
+ "status": 200
+}

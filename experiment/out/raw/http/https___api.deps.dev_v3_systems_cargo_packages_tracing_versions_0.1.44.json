@@ -1,0 +1,42 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/tokio-rs/tracing"
+   },
+   {
+    "label": "HOMEPAGE",
+    "url": "https://tokio.rs"
+   }
+  ],
+  "publishedAt": "2025-12-18T14:26:12Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/tokio-rs/tracing"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "tracing",
+   "system": "CARGO",
+   "version": "0.1.44"
+  }
+ },
+ "status": 200
+}

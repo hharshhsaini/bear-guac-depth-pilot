@@ -1,0 +1,38 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/rust-lang/compiler-builtins"
+   }
+  ],
+  "publishedAt": "2026-01-24T03:14:21Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/rust-lang/compiler-builtins"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "libm",
+   "system": "CARGO",
+   "version": "0.2.16"
+  }
+ },
+ "status": 200
+}

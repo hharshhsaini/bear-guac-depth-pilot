@@ -1,0 +1,42 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "Apache-2.0 OR MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/dtolnay/thiserror"
+   },
+   {
+    "label": "DOCUMENTATION",
+    "url": "https://docs.rs/thiserror"
+   }
+  ],
+  "publishedAt": "2026-09-23T20:24:07Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/dtolnay/thiserror"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "thiserror",
+   "system": "CARGO",
+   "version": "2.0.21"
+  }
+ },
+ "status": 200
+}

@@ -1,0 +1,46 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "Apache-2.0 OR MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/smallvec/smallvec"
+   },
+   {
+    "label": "HOMEPAGE",
+    "url": "https://smallvec.rs"
+   },
+   {
+    "label": "DOCUMENTATION",
+    "url": "https://docs.rs/smallvec/"
+   }
+  ],
+  "publishedAt": "2026-11-18T08:09:40Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/smallvec/smallvec"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "smallvec",
+   "system": "CARGO",
+   "version": "1.16.6"
+  }
+ },
+ "status": 200
+}

@@ -1,0 +1,42 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "Apache-2.0 OR MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/RazrFalcon/memmap2-rs"
+   },
+   {
+    "label": "DOCUMENTATION",
+    "url": "https://docs.rs/memmap2"
+   }
+  ],
+  "publishedAt": "2026-10-21T17:56:30Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/razrfalcon/memmap2-rs"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "memmap2",
+   "system": "CARGO",
+   "version": "0.9.12"
+  }
+ },
+ "status": 200
+}

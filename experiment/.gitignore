@@ -1,0 +1,6 @@
+consumers/*/site/
+consumers/mohu/target/
+out/guac-in/
+out/raw/*.log
+out/raw/*.err
+__pycache__/

@@ -1,0 +1,11 @@
+[package]
+name = "consumer-mohu"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Mohu is not on crates.io, so the only way to use it is a git dependency.
+# Pinned to one commit so the tree is the same on every machine.
+[dependencies]
+mohu-core = { git = "https://github.com/mohu-org/mohu", rev = "7bd6355d6f510102cbe1f2325b0e53fd29eb0f6f" }
+mohu-ops  = { git = "https://github.com/mohu-org/mohu", rev = "7bd6355d6f510102cbe1f2325b0e53fd29eb0f6f" }

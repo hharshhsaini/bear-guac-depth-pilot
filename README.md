@@ -1,6 +1,8 @@
 # Testing dependency depth in GUAC
 
 > There's now also an [end-to-end prototype](prototype/) of the full study pipeline (Syft or deps.dev graphs, Scorecard, OSV) on 11 releases across npm, PyPI and Cargo.
+>
+> [`experiment/`](experiment/) runs the same tools on NumPy vs Mohu (a Rust take on NumPy) through pinned consumer projects, and [`agent/`](agent/) is a small report generator for a single repo where every number is traced to its evidence.
 
 While looking at the [BEAR LFX project](https://mentorship.linuxfoundation.org/programs/fa3d8ae0-1ee1-4589-9d9e-00a9b3edd61a), I wanted to check something simple. If the dependency graph stays the same, does GUAC give the same answer when the SBOM entries appear in a different order?
 

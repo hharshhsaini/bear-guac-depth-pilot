@@ -1,0 +1,42 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "Apache-2.0 OR MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/dtolnay/quote"
+   },
+   {
+    "label": "DOCUMENTATION",
+    "url": "https://docs.rs/quote/"
+   }
+  ],
+  "publishedAt": "2026-07-19T00:16:57Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/dtolnay/quote"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "quote",
+   "system": "CARGO",
+   "version": "1.0.47"
+  }
+ },
+ "status": 200
+}

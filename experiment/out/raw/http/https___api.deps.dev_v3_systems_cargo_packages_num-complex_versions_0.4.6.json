@@ -1,0 +1,46 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "Apache-2.0 OR MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/rust-num/num-complex"
+   },
+   {
+    "label": "HOMEPAGE",
+    "url": "https://github.com/rust-num/num-complex"
+   },
+   {
+    "label": "DOCUMENTATION",
+    "url": "https://docs.rs/num-complex"
+   }
+  ],
+  "publishedAt": "2024-05-07T23:51:24Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/rust-num/num-complex"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "num-complex",
+   "system": "CARGO",
+   "version": "0.4.6"
+  }
+ },
+ "status": 200
+}

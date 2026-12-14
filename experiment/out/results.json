@@ -1,0 +1,150 @@
+{
+ "arms": [
+  {
+   "by_source": {
+    "git": 0,
+    "registry": 1
+   },
+   "consumer": "numpy",
+   "dep_repos": 1,
+   "direct": 1,
+   "guac": {
+    "links_agree_with_shadow": 1,
+    "repos": 1,
+    "repos_with_scorecard": 1,
+    "root_edges_unknown": 1,
+    "rows_with_repo_link": 1,
+    "vuln_ids": []
+   },
+   "intended_date": "2026-12-14T16:53:38Z",
+   "intended_from": "public API",
+   "intended_repo": "github.com/numpy/numpy",
+   "intended_score": 8.8,
+   "links": {
+    "attested": 0,
+    "git dependency (exact commit)": 0,
+    "none": 0,
+    "registry metadata": 1
+   },
+   "low_repos": [],
+   "max_depth": 1,
+   "native_libs_not_in_metadata": [
+    "libscipy_openblas64_-4b78795a.so"
+   ],
+   "osv_ids": [],
+   "resolved_repo": null,
+   "scorecard_public_api": 1,
+   "scorecard_scored": 1,
+   "scorecard_unknown": 0,
+   "syft_edges": 0,
+   "syft_matches_lock": 1,
+   "syft_packages": 1,
+   "transitive": 0,
+   "unknown_reasons": []
+  },
+  {
+   "by_source": {
+    "git": 6,
+    "registry": 27
+   },
+   "consumer": "mohu",
+   "dep_repos": 20,
+   "direct": 2,
+   "guac": {
+    "links_agree_with_shadow": 27,
+    "repos": 20,
+    "repos_with_scorecard": 16,
+    "root_edges_unknown": 33,
+    "rows_with_repo_link": 27,
+    "vuln_ids": []
+   },
+   "intended_date": "2026-12-14T23:28:41+05:30",
+   "intended_from": "local run",
+   "intended_repo": "github.com/mohu-org/mohu",
+   "intended_score": 4.4,
+   "links": {
+    "attested": 0,
+    "git dependency (exact commit)": 6,
+    "none": 0,
+    "registry metadata": 27
+   },
+   "low_repos": [
+    "github.com/VoidStarKat/half-rs",
+    "github.com/rust-lang/cfg-if",
+    "github.com/rust-num/num-complex",
+    "github.com/rust-num/num-traits"
+   ],
+   "max_depth": 5,
+   "native_libs_not_in_metadata": [],
+   "osv_ids": [],
+   "resolved_repo": null,
+   "scorecard_public_api": 16,
+   "scorecard_scored": 20,
+   "scorecard_unknown": 0,
+   "syft_edges": 72,
+   "syft_matches_lock": 33,
+   "syft_packages": 35,
+   "transitive": 31,
+   "unknown_reasons": []
+  },
+  {
+   "by_source": {
+    "git": 0,
+    "registry": 2
+   },
+   "consumer": "pypi-mohu",
+   "dep_repos": 2,
+   "direct": 1,
+   "guac": {
+    "links_agree_with_shadow": 2,
+    "repos": 2,
+    "repos_with_scorecard": 1,
+    "root_edges_unknown": 3,
+    "rows_with_repo_link": 2,
+    "vuln_ids": []
+   },
+   "intended_date": "2026-12-14T23:28:41+05:30",
+   "intended_from": "local run",
+   "intended_repo": "github.com/mohu-org/mohu",
+   "intended_score": 4.4,
+   "links": {
+    "attested": 0,
+    "git dependency (exact commit)": 0,
+    "none": 0,
+    "registry metadata": 2
+   },
+   "low_repos": [
+    "github.com/youhengchan/mohu"
+   ],
+   "max_depth": 2,
+   "native_libs_not_in_metadata": [],
+   "osv_ids": [],
+   "resolved_repo": "github.com/youhengchan/mohu",
+   "scorecard_public_api": 1,
+   "scorecard_scored": 2,
+   "scorecard_unknown": 0,
+   "syft_edges": 1,
+   "syft_matches_lock": 2,
+   "syft_packages": 2,
+   "transitive": 1,
+   "unknown_reasons": []
+  }
+ ],
+ "mohu_depth_check": {
+  "examples": [],
+  "guac_equals_syft": 33,
+  "guac_same_depth": 33,
+  "in_sbom_graph_not_runtime": [
+   "autocfg@1.5.2",
+   "crunchy@0.2.4"
+  ],
+  "max_depth": {
+   "cargo": 5,
+   "guac": 5,
+   "syft": 5
+  },
+  "packages": 33,
+  "shallower_in_sbom": 0,
+  "syft_same_depth": 33
+ }
+}

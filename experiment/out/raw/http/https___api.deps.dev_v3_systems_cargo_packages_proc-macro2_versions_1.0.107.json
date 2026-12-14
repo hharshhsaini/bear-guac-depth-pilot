@@ -1,0 +1,42 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "Apache-2.0 OR MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/dtolnay/proc-macro2"
+   },
+   {
+    "label": "DOCUMENTATION",
+    "url": "https://docs.rs/proc-macro2"
+   }
+  ],
+  "publishedAt": "2026-07-19T00:18:25Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/dtolnay/proc-macro2"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "proc-macro2",
+   "system": "CARGO",
+   "version": "1.0.107"
+  }
+ },
+ "status": 200
+}

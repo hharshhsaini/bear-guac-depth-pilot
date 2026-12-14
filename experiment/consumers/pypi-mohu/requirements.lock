@@ -1,0 +1,4 @@
+mohu==0.2.0
+    # via -r requirements.in
+pypinyin==0.55.0
+    # via mohu

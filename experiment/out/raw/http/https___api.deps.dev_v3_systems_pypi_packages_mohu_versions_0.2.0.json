@@ -1,0 +1,61 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "MIT"
+  ],
+  "links": [
+   {
+    "label": "HOMEPAGE",
+    "url": "https://github.com/youhengchan/mohu"
+   },
+   {
+    "label": "DOCUMENTATION",
+    "url": "https://github.com/youhengchan/mohu"
+   },
+   {
+    "label": "ISSUE_TRACKER",
+    "url": "https://github.com/youhengchan/mohu/issues"
+   },
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/youhengchan/mohu"
+   }
+  ],
+  "projectStatus": {
+   "reason": "",
+   "status": "active"
+  },
+  "publishedAt": "2025-07-22T03:39:33Z",
+  "registries": [
+   "https://pypi.org/simple"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/youhengchan/mohu"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "ISSUE_TRACKER"
+   },
+   {
+    "projectKey": {
+     "id": "github.com/youhengchan/mohu"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "mohu",
+   "system": "PYPI",
+   "version": "0.2.0"
+  }
+ },
+ "status": 200
+}

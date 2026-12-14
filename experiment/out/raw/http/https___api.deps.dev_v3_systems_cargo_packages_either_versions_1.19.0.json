@@ -1,0 +1,42 @@
+{
+ "json": {
+  "advisoryKeys": [],
+  "attestations": [],
+  "deprecatedReason": "",
+  "isDefault": true,
+  "isDeprecated": false,
+  "licenses": [
+   "Apache-2.0 OR MIT"
+  ],
+  "links": [
+   {
+    "label": "SOURCE_REPO",
+    "url": "https://github.com/rayon-rs/either"
+   },
+   {
+    "label": "DOCUMENTATION",
+    "url": "https://docs.rs/either/1/"
+   }
+  ],
+  "publishedAt": "2026-10-06T18:29:04Z",
+  "registries": [
+   "https://crates.io/"
+  ],
+  "relatedProjects": [
+   {
+    "projectKey": {
+     "id": "github.com/rayon-rs/either"
+    },
+    "relationProvenance": "UNVERIFIED_METADATA",
+    "relationType": "SOURCE_REPO"
+   }
+  ],
+  "slsaProvenances": [],
+  "versionKey": {
+   "name": "either",
+   "system": "CARGO",
+   "version": "1.19.0"
+  }
+ },
+ "status": 200
+}

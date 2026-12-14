@@ -1,0 +1,17 @@
+{
+ "packages": 33,
+ "syft_same_depth": 33,
+ "guac_same_depth": 33,
+ "guac_equals_syft": 33,
+ "shallower_in_sbom": 0,
+ "max_depth": {
+  "cargo": 5,
+  "syft": 5,
+  "guac": 5
+ },
+ "in_sbom_graph_not_runtime": [
+  "autocfg@1.5.2",
+  "crunchy@0.2.4"
+ ],
+ "examples": []
+}
